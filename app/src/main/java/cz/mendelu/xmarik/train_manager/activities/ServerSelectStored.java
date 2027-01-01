@@ -3,13 +3,9 @@ package cz.mendelu.xmarik.train_manager.activities;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.ContextMenu;
 import android.view.LayoutInflater;
-import android.view.Menu;
-import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.CheckBox;
 import android.widget.EditText;
@@ -64,18 +60,7 @@ public class ServerSelectStored extends Fragment {
         };
         lvServers.setAdapter(adapter);
 
-        registerForContextMenu(lvServers);
-
-        lvServers.setOnItemClickListener((parent, view, position, id) -> {
-            if (ServerDb.instance.stored.get(position).active) {
-                connect(position);
-            } else {
-                new AlertDialog.Builder(this.view.getContext())
-                        .setMessage(R.string.conn_server_offline)
-                        .setPositiveButton(getString(R.string.yes), (dialog, __) -> connect(position))
-                        .setNegativeButton(getString(R.string.no), (dialog, __) -> {}).show();
-            }
-        });
+        lvServers.setOnItemClickListener((parent, itemView, position, id) -> showServerDialog(position));
 
         return view;
     }
@@ -98,43 +83,36 @@ public class ServerSelectStored extends Fragment {
         startActivity(intent);
     }
 
-    @Override
-    public void onCreateContextMenu(@NonNull ContextMenu menu, View v,
-                                    ContextMenu.ContextMenuInfo menuInfo) {
-        if (v.getId() == R.id.servers) {
-            AdapterView.AdapterContextMenuInfo info = (AdapterView.AdapterContextMenuInfo) menuInfo;
-            menu.setHeaderTitle(ServerDb.instance.stored.get(info.position).host);
+    private void showServerDialog(int position) {
+        if (position < 0 || position >= ServerDb.instance.stored.size()) return;
+        Server s = ServerDb.instance.stored.get(position);
 
-            String[] menuItems = {
-                    getString(R.string.mm_connect),
-                    getString(R.string.mm_change_login),
-                    getString(R.string.mm_change_settings),
-                    getString(R.string.mm_delete),
-                    getString(R.string.mm_delete_all)
-            };
+        String[] menuItems = {
+                getString(R.string.mm_connect),
+                getString(R.string.mm_change_login),
+                getString(R.string.mm_change_settings),
+                getString(R.string.mm_delete),
+                getString(R.string.mm_delete_all)
+        };
 
-            for (int i = 0; i < menuItems.length; i++) {
-                menu.add(Menu.NONE, i, i, menuItems[i]);
-            }
-        }
+        new AlertDialog.Builder(view.getContext())
+                .setTitle(s.host)
+                .setItems(menuItems, (dialog, which) -> onServerMenuItemSelected(which, position, s))
+                .show();
     }
 
-    @Override
-    public boolean onContextItemSelected(MenuItem item) {
+    private void onServerMenuItemSelected(int menuItemIndex, int position, Server s) {
         Context context = view.getContext().getApplicationContext();
-        final AdapterView.AdapterContextMenuInfo info = (AdapterView.AdapterContextMenuInfo) item.getMenuInfo();
-        int menuItemIndex = item.getItemId();
-        Server s = ServerDb.instance.stored.get(info.position);
 
         switch (menuItemIndex) {
             case 0:
                 if (s.active) {
-                    connect(info.position);
+                    connect(position);
                 } else {
                     new AlertDialog.Builder(view.getContext())
                         .setMessage(R.string.conn_server_offline)
                         .setPositiveButton(getString(R.string.yes), (dialog, __)
-                                -> connect(info.position))
+                                -> connect(position))
                         .setNegativeButton(getString(R.string.no), (dialog, __)
                                 -> {}).show();
                 }
@@ -146,7 +124,7 @@ public class ServerSelectStored extends Fragment {
 
             case 2:
                 Intent intent = new Intent(context, ServerEdit.class);
-                intent.putExtra("serverId", info.position);
+                intent.putExtra("serverId", position);
                 startActivity(intent);
                 break;
 
@@ -154,7 +132,7 @@ public class ServerSelectStored extends Fragment {
                 new AlertDialog.Builder(view.getContext())
                         .setMessage(R.string.conn_delete_server)
                         .setPositiveButton(getString(R.string.yes), (dialog, __)
-                                -> ServerDb.instance.removeStoredServer(info.position))
+                                -> ServerDb.instance.removeStoredServer(position))
                         .setNegativeButton(getString(R.string.no), (dialog, __)
                                 -> {}).show();
                 break;
@@ -168,7 +146,6 @@ public class ServerSelectStored extends Fragment {
                                 -> {}).show();
                 break;
         }
-        return true;
     }
 
     public void changeLogin(final Server server) {

@@ -17,7 +17,7 @@ import cz.mendelu.xmarik.train_manager.models.Server;
  * Class for in memmory store servers, during run.
  */
 public class ServerDb {
-    SharedPreferences preferences;
+    private SharedPreferences preferences;
     public static ServerDb instance;
     public ArrayList<Server> found;
     public ArrayList<Server> stored;
