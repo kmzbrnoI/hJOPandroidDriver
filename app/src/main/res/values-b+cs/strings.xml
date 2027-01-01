@@ -6,9 +6,9 @@
 
     <string name="activity_server_select_title">Vyberte server</string>
     <string name="activity_train_handler_title">Řízení vozidla</string>
-    <string name="activity_train_request_title">Vyberte cílovou oblast řízení</string>
+    <string name="activity_train_request_title">Vyberte dopravnu</string>
     <string name="activity_about_title">O aplikaci</string>
-    <string name="activity_new_server_title">Vlastnosti serveru</string>
+    <string name="activity_new_server_title">Definice serveru</string>
     <string name="activity_settings_title">Nastavení</string>
 
     <string name="hamburger_server_select_title">Výběr serveru</string>
@@ -51,7 +51,7 @@
     <string name="tr_disp_message">Volitelná zpráva pro výpravčího:</string>
     <string name="tr_info_request_sent">Žádost odeslána, čekám na odpověď serveru…</string>
     <string name="tr_info_waiting_disp">Žádost odeslána, čekám na výpravčího…</string>
-    <string name="tr_no_areas">Žádné oblasti řízení.</string>
+    <string name="tr_no_areas">Žádné dopravny.</string>
 
     <string name="conn_servers_found">Nalezené servery</string>
     <string name="conn_servers_stored">Uložené servery</string>
@@ -96,7 +96,7 @@
 
     <string name="sc_connecting">Navazuji komunikaci…</string>
     <string name="sc_authorizing">Autorizuji…</string>
-    <string name="sc_getting_ors">Získávám oblasti řízení…</string>
+    <string name="sc_getting_ors">Získávám dopravny…</string>
     <string name="sc_done">Připojování úspěšně dokončeno</string>
     <string name="sc_connection_ok">Komunikace navázána</string>
     <string name="sc_auth_ok">Úspěšně autorizováno</string>
