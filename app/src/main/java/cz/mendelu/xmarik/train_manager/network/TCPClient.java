@@ -9,6 +9,7 @@ import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
 
 import java.io.IOException;
+import java.net.InetSocketAddress;
 import java.net.Socket;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -35,6 +36,7 @@ import cz.mendelu.xmarik.train_manager.models.Server;
  */
 public class TCPClient {
     static final int TIMER_PING_PERIOD = 1000;
+    static final int CONNECTING_TIMEOUT_MS = 3000;
 
     private String serverHost = "localhost";
     private int serverPort = 0;
@@ -112,11 +114,9 @@ public class TCPClient {
         this.server = null;
         this.dccState.postValue(null);
 
-        if (m_socket == null)
-            return; // already disconnected
-
         try {
-            m_socket.close();
+            if ((m_socket != null) && (m_socket.isConnected()))
+                m_socket.close();
             this.joinSockets();
         } catch (IOException e) {
             Log.e("TCPClient", "disconnect", e);
@@ -127,23 +127,27 @@ public class TCPClient {
     }
 
     private void joinSockets() {
-        try {
-            m_wt.interrupt();
-            m_wt.join();
-        } catch (InterruptedException e) {
-            Log.e("TCPClient", "joinSockets", e);
+        if (m_wt != null) {
+            try {
+                m_wt.interrupt();
+                m_wt.join();
+            } catch (InterruptedException e) {
+                Log.e("TCPClient", "joinSockets", e);
+            }
         }
 
-        try {
-            m_rt.interrupt();
-            m_rt.join();
-        } catch (InterruptedException e) {
-            Log.e("TCPClient", "joinSockets2", e);
+        if (m_rt != null) {
+            try {
+                m_rt.interrupt();
+                m_rt.join();
+            } catch (InterruptedException e) {
+                Log.e("TCPClient", "joinSockets2", e);
+            }
         }
     }
 
     public boolean connected() {
-        return m_socket != null;
+        return ((m_socket != null) && (m_socket.isConnected()));
     }
 
     public boolean connecting() {
@@ -166,8 +170,9 @@ public class TCPClient {
     public class ConnectThread extends Thread {
         public void run() {
             try {
-                m_socket = new Socket(serverHost, serverPort);
+                m_socket = new Socket();
                 m_socket.setTcpNoDelay(true); // disable Nagle's algorithm to make connection low-latency
+                m_socket.connect(new InetSocketAddress(serverHost, serverPort), CONNECTING_TIMEOUT_MS);
             } catch (Exception e) {
                 m_socket = null;
                 Log.e("TCP", "ConnectThread::run", e);
