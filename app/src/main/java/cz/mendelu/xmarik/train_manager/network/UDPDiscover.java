@@ -143,10 +143,10 @@ public class UDPDiscover extends Thread {
 
             listenForResponses(sock);
             sock.close();
-        } catch (Exception e) {
-            Log.e("exception", "S: Received Message: '" + e + "'");
-        }
 
-        EventBus.getDefault().post(new UDPDiscoveryFinishedEvent());
+            EventBus.getDefault().post(new UDPDiscoveryFinishedEvent());
+        } catch (Exception e) {
+            EventBus.getDefault().post(new UDPDiscoveryFinishedEvent(e.getMessage()));
+        }
     }
 }

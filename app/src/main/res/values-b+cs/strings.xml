@@ -57,6 +57,7 @@
     <string name="conn_servers_stored">Uložené servery</string>
     <string name="conn_wifi_unavailable">Nelze vyhledat servery: WiFi připojení není dostupné.</string>
     <string name="conn_refresh_in_progress">Vyhledávání serverů již probíhá, počkejte na dokončení!</string>
+    <string name="conn_refresh_error">Chyba vyhledávání serverů</string>
     <string name="conn_connected">Připojeno a autorizováno.</string>
     <string name="conn_server_offline">Server je offline, skutečně se připojit?</string>
     <string name="conn_delete_server">Opravdu smazat server?</string>

@@ -183,8 +183,17 @@ public class ServerSelectFound extends Fragment {
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onUdpDiscoveryFinished(UDPDiscoveryFinishedEvent event) {
         this.refreshLayout.setRefreshing(false);
-        if (ServerDb.instance.found.isEmpty())
-            this.t_no_servers_found.show();
+        if (event.success) {
+            if (ServerDb.instance.found.isEmpty())
+                this.t_no_servers_found.show();
+        } else {
+            new AlertDialog.Builder(this.getContext())
+                .setTitle(getString(R.string.conn_refresh_error))
+                .setMessage(event.error)
+                .setCancelable(false)
+                .setPositiveButton(getString(R.string.dialog_ok), (dialog, which) -> {})
+                .show();
+        }
     }
 
     @Override
