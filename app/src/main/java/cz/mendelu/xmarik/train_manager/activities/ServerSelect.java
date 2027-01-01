@@ -1,11 +1,14 @@
 package cz.mendelu.xmarik.train_manager.activities;
 
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
@@ -19,7 +22,7 @@ import com.google.android.material.tabs.TabLayout;
 import com.google.android.material.tabs.TabLayoutMediator;
 
 import cz.mendelu.xmarik.train_manager.R;
-import cz.mendelu.xmarik.train_manager.network.TCPClient;
+import cz.mendelu.xmarik.train_manager.helpers.WifiHelper;
 
 
 public class ServerSelect extends NavigationBase {
@@ -29,6 +32,7 @@ public class ServerSelect extends NavigationBase {
     TabAdapter tabAdapter;
     FloatingActionButton flbAdd;
     FloatingActionButton flbRefresh;
+    public boolean permissionsGranted = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -84,6 +88,8 @@ public class ServerSelect extends NavigationBase {
                 }
             }
         });
+
+        this.permissionsGranted = this.checkNetPermissions();
     }
 
     public void discoverServers(View view) {
@@ -117,4 +123,26 @@ public class ServerSelect extends NavigationBase {
         }
 
     }
+
+    private boolean checkNetPermissions() {
+        int result = this.checkSelfPermission(android.Manifest.permission.ACCESS_LOCAL_NETWORK);
+
+        boolean granted = (result == PackageManager.PERMISSION_GRANTED) || (Build.VERSION.SDK_INT < 37);
+        if (!granted) {
+            new AlertDialog.Builder(this)
+                    .setTitle(getString(R.string.eperm))
+                    .setMessage(getString(R.string.eperm_ACCESS_LOCAL_NETWORK))
+                    .setCancelable(false)
+                    .setPositiveButton(getString(R.string.dialog_ok), (dialog, which) -> {
+                        final int REQUEST_CODE = 41;
+                        this.requestPermissions(
+                                new String[]{android.Manifest.permission.ACCESS_LOCAL_NETWORK},
+                                REQUEST_CODE
+                        );
+                    })
+                    .show();
+        }
+        return granted;
+    }
+
 }

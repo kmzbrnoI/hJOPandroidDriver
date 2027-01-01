@@ -2,6 +2,7 @@ package cz.mendelu.xmarik.train_manager.activities;
 
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.net.wifi.SupplicantState;
 import android.net.wifi.WifiInfo;
 import android.net.wifi.WifiManager;
@@ -29,6 +30,7 @@ import java.util.ArrayList;
 import cz.mendelu.xmarik.train_manager.R;
 import cz.mendelu.xmarik.train_manager.events.UDPDiscoveryFinishedEvent;
 import cz.mendelu.xmarik.train_manager.events.UDPNewServerEvent;
+import cz.mendelu.xmarik.train_manager.helpers.WifiHelper;
 import cz.mendelu.xmarik.train_manager.models.Server;
 import cz.mendelu.xmarik.train_manager.network.UDPDiscover;
 import cz.mendelu.xmarik.train_manager.storage.ServerDb;
@@ -92,7 +94,8 @@ public class ServerSelectFound extends Fragment {
         this.refreshLayout.setOnRefreshListener(this::discoverServers);
 
         // run UDP discover after UI init:
-        if (this.isWifiOnAndConnected())
+
+        if ((((ServerSelect)requireActivity()).permissionsGranted) && (WifiHelper.isWifiOnAndConnected(this.getContext())))
             this.refreshLayout.post(this::discoverServers);
 
         return view;
@@ -126,7 +129,7 @@ public class ServerSelectFound extends Fragment {
 
         this.t_no_servers_found.cancel(); // hide potentially visible toast
 
-        if (!isWifiOnAndConnected()) {
+        if (!WifiHelper.isWifiOnAndConnected(context)) {
             this.refreshLayout.setRefreshing(false);
             new AlertDialog.Builder(this.getContext())
                     .setMessage(getString(R.string.conn_wifi_unavailable))
@@ -152,19 +155,6 @@ public class ServerSelectFound extends Fragment {
         this.udpDiscover.start();
     }
 
-    private boolean isWifiOnAndConnected() {
-        Context context = view.getContext().getApplicationContext();
-        WifiManager wifiMgr = (WifiManager) context.getSystemService(Context.WIFI_SERVICE);
-
-        if (wifiMgr.isWifiEnabled()) { // Wi-Fi adapter is ON
-            WifiInfo wifiInfo = wifiMgr.getConnectionInfo();
-            return (wifiInfo.getSupplicantState() == SupplicantState.COMPLETED);
-        }
-        else {
-            return false; // Wi-Fi adapter is OFF
-        }
-    }
-
     public void connect(int index) {
         Intent intent = new Intent(view.getContext(), ServerConnector.class);
         intent.putExtra("serverType", "found");
@@ -188,11 +178,11 @@ public class ServerSelectFound extends Fragment {
                 this.t_no_servers_found.show();
         } else {
             new AlertDialog.Builder(this.getContext())
-                .setTitle(getString(R.string.conn_refresh_error))
-                .setMessage(event.error)
-                .setCancelable(false)
-                .setPositiveButton(getString(R.string.dialog_ok), (dialog, which) -> {})
-                .show();
+                    .setTitle(getString(R.string.conn_refresh_error))
+                    .setMessage(event.error)
+                    .setCancelable(false)
+                    .setPositiveButton(getString(R.string.dialog_ok), (dialog, which) -> {})
+                    .show();
         }
     }
 
@@ -201,4 +191,5 @@ public class ServerSelectFound extends Fragment {
         super.onResume();
         this.updateServers();
     }
+
 }

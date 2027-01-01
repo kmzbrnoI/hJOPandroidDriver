@@ -87,6 +87,7 @@
     <string name="save">Uložit</string>
     <string name="cancel">Zrušit</string>
     <string name="general_error">Všeobecná chyba!</string>
+    <string name="error">Chyba</string>
     <string name="yes">ano</string>
     <string name="no">ne</string>
     <string name="Yes">Ano</string>
@@ -94,6 +95,8 @@
     <string name="dialog_ok">OK</string>
     <string name="total_on_error">Lokomotivu %1$s se nepodařilo převzít do Ručního řízení!</string>
     <string name="total_off_error">Nepodařilo se zrušit Ruční řízení lokomotivy %1$s!</string>
+    <string name="eperm">Chybí oprávnění</string>
+    <string name="eperm_ACCESS_LOCAL_NETWORK">Aplikace hJOPdriver potřebuje oprávnění ACCESS_LOCAL_NETWORK pro vyhledávání hJOPserverů v lokální síti a pro připojování k nim.</string>
 
     <string name="sc_connecting">Navazuji komunikaci…</string>
     <string name="sc_authorizing">Autorizuji…</string>

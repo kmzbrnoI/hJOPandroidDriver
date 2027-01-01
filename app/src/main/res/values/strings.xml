@@ -87,6 +87,7 @@
     <string name="save">Save</string>
     <string name="cancel">Cancel</string>
     <string name="general_error">General error!</string>
+    <string name="error">Error</string>
     <string name="yes">yes</string>
     <string name="no">no</string>
     <string name="Yes">Yes</string>
@@ -94,6 +95,8 @@
     <string name="dialog_ok">OK</string>
     <string name="total_on_error">Unable to enable Total control of %1$s!</string>
     <string name="total_off_error">Unable to turn off Total control of %1$s!</string>
+    <string name="eperm">Permission required</string>
+    <string name="eperm_ACCESS_LOCAL_NETWORK">hJOPdriver needs permission ACCESS_LOCAL_NETWORK to search hJOPservers in local network and to connect to them.</string>
 
     <string name="sc_connecting">Connecting…</string>
     <string name="sc_authorizing">Authorizing…</string>
