@@ -1,0 +1,1 @@
+Umožnit znaky |; ve jménu serveru, změna UX menu uloženého serveru, vyžádat potřebné oprávnění.

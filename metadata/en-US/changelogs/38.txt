@@ -1,0 +1,1 @@
+Allow characters |; in server name, change stored servers menu UX, request network permission.
