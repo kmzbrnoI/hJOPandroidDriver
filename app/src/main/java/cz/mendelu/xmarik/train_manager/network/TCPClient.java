@@ -171,8 +171,8 @@ public class TCPClient {
         public void run() {
             try {
                 m_socket = new Socket();
-                m_socket.setTcpNoDelay(true); // disable Nagle's algorithm to make connection low-latency
                 m_socket.connect(new InetSocketAddress(serverHost, serverPort), CONNECTING_TIMEOUT_MS);
+                m_socket.setTcpNoDelay(true); // disable Nagle's algorithm to make connection low-latency
             } catch (Exception e) {
                 m_socket = null;
                 Log.e("TCP", "ConnectThread::run", e);

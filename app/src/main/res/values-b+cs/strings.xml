@@ -132,7 +132,7 @@
     <string name="freeze_engine_screen_orientation">Zakázat přetočení obrazovky při řízení jízdy</string>
     <string name="theme">Motiv</string>
 
-    <string name="about">hJOP Driver umožňuje řízení jízdy hnacích vozidel ve spolupráci se softwarovým balíkem hJOP.\nhttps://hjop.kmz-brno.cz/</string>
+    <string name="about">hJOP Driver umožňuje řídit jízdu vozidel na modelovém kolejišti pomocí hJOP.\nhttps://hjop.kmz-brno.cz/</string>
     <string name="contributors">Tato aplikace byla vytvořena v rámci diplomové práce Miroslava Maříka na Mendelově univerzitě v Brně.\n\n
         Vývojáři:\n
         • Jan Malina (Horáček) (jan.malina@kmz-brno.cz),\n
