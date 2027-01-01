@@ -46,11 +46,6 @@ public class Server {
         return this.name.isEmpty() ? this.host : this.name + "\u00A0\u00A0" + this.host;
     }
 
-    public String getSaveDataString() {
-        return this.name + ";" + this.host + ";" + this.port + ";"
-                + this.type + ";" + this.username + ";" + this.password;
-    }
-
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;

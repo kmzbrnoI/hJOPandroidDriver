@@ -3,6 +3,9 @@ package cz.mendelu.xmarik.train_manager.storage;
 import android.content.SharedPreferences;
 import android.util.Log;
 
+import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
+
 import org.greenrobot.eventbus.EventBus;
 
 import java.util.ArrayList;
@@ -28,8 +31,21 @@ public class ServerDb {
     }
 
     public void loadServers() {
-        if (!preferences.contains("StoredServers")) return;
-        String[] serverString = preferences.getString("StoredServers", "").split("\\|");
+        if (this.preferences.contains("StoredServersJson"))
+            this.loadServersNew();
+        else if (this.preferences.contains("StoredServers"))
+            this.loadServersOld();
+        else
+            this.stored.clear();
+    }
+
+    private void loadServersNew() {
+        final String storedJson = this.preferences.getString("StoredServersJson", "[]");
+        this.stored = new Gson().fromJson(storedJson, new TypeToken<ArrayList<Server>>() {});
+    }
+
+    private void loadServersOld() {
+        String[] serverString = this.preferences.getString("StoredServers", "").split("\\|");
 
         for (String tmpS : serverString) {
             try {
@@ -40,21 +56,16 @@ public class ServerDb {
                     tmpServer.active = true;
                     if (!stored.contains(tmpServer)) stored.add(tmpServer);
                 }
-            } catch (Exception e){
+            } catch (Exception e) {
                 Log.e("ServerDb", "loadServers: " + e.getMessage());
             }
         }
     }
 
     public void saveServers() {
-        StringBuilder saveString = new StringBuilder();
-        for (Server s : this.stored)
-            saveString.append(s.getSaveDataString()).append("|");
-
-        SharedPreferences.Editor editor = preferences.edit();
-        editor.remove("StoredServers");
-        editor.clear();
-        editor.putString("StoredServers", saveString.toString());
+        final String storedJson = new Gson().toJson(this.stored);
+        SharedPreferences.Editor editor = this.preferences.edit();
+        editor.putString("StoredServersJson", storedJson);
         editor.apply();
     }
 
