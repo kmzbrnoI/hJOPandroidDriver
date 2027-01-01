@@ -42,6 +42,8 @@ public class ServerDb {
     private void loadServersNew() {
         final String storedJson = this.preferences.getString("StoredServersJson", "[]");
         this.stored = new Gson().fromJson(storedJson, new TypeToken<ArrayList<Server>>() {});
+        for (Server s : stored)
+            s.active = true;
     }
 
     private void loadServersOld() {
